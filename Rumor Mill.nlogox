@@ -50,7 +50,10 @@ end
 
 to go
   
-  if all? patches [heard-rumor?] or not any? patches with [knows-rumor?] [ stop ]
+  
+  if (not allow-relearning? and all? patches [heard-rumor?]) or not any? patches with [knows-rumor?] [
+    stop
+  ]
   
   ;;if all? patches [times-heard > 0] [ stop ]
   ;;ask patches with [ times-heard > 0 ] [ spread-rumor ]
@@ -95,7 +98,13 @@ to hear-rumor  ;; patch procedure
   ;; to be the tick on which this patch will be included in statistics.
   
   
-  if forgotten? [ stop ]
+  
+  if forgotten? and not allow-relearning? [ stop ]
+
+  
+  if forgotten? and allow-relearning? [
+    set forgotten? false
+  ]
   
   
   if not heard-rumor? [
@@ -136,7 +145,7 @@ to recolor  ;; patch procedure
 end
 
 to recolor-normal ;; patch procedure
-  ;; UPDATED: gray = forgotten, red = knows rumor, blue = never heard
+  
   ifelse forgotten?
     [ set pcolor gray ]
     [ ifelse heard-rumor?
@@ -231,7 +240,16 @@ ask patches
 ask patches
   [ recolor ]</button>
     <switch x="504" y="177" height="40" on="true" variable="allow-forgetting?" width="127" display="allow-forgetting?"></switch>
-    <slider x="503" step="1" y="222" max="100" width="250" display="forget-chance" height="50" min="0" direction="Horizontal" default="11.0" variable="forget-chance"></slider>
+    <slider x="503" step="1" y="222" max="100" width="250" display="forget-chance" height="50" min="0" direction="Horizontal" default="41.0" variable="forget-chance"></slider>
+    <switch x="634" y="178" height="40" on="true" variable="allow-relearning?" width="127" display="allow-relearning?"></switch>
+    <plot x="775" autoPlotX="true" yMax="10.0" autoPlotY="true" yAxis="patches" y="329" xMin="0.0" height="175" legend="false" xMax="10.0" yMin="0.0" width="230" xAxis="time" display="Knows Rumor">
+      <setup></setup>
+      <update></update>
+      <pen interval="1.0" mode="0" display="default" color="-16777216" legend="true">
+        <setup></setup>
+        <update>plot count patches with [ knows-rumor? ]</update>
+      </pen>
+    </plot>
   </widgets>
   <info><![CDATA[## WHAT IS IT?
 
