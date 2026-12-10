@@ -67,6 +67,7 @@ to spread-rumor
 end
 
 to hear-rumor
+<<<<<<< HEAD
   if forgotten? and not allow-relearning? [
     stop
   ]
@@ -75,6 +76,8 @@ to hear-rumor
     set forgotten? false
   ]
 
+=======
+>>>>>>> origin/Klanek
   if not heard-rumor? [
     carefully [
       set first-heard ticks + 1
