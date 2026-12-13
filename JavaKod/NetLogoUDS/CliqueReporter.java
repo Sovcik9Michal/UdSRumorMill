@@ -7,4 +7,9 @@ public class CliqueReporter implements Reporter {
     public Syntax getSyntax() {
         return SyntaxJ.reporterSyntax(Syntax.NumberType());
     }
+
+    @Override
+    public Object report(Argument[] args, Context context) {
+        return RumorSimulation.getClique();
+    }
 }
